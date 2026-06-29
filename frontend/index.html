@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Complaint Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                <span>Enterprise Case Manager</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" id="nav-dashboard" class="active">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="app-container">
+        <!-- Landing Dashboard View -->
+        <section id="landing-view" class="view-section active">
+            <div class="header-section">
+                <h1>Overview</h1>
+                <p>System-wide complaint routing metrics</p>
+            </div>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-title">Total Active Cases</span>
+                    <span class="kpi-value" id="kpi-total">0</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title">Critical Priority</span>
+                    <span class="kpi-value warning" id="kpi-critical">0</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title">SLA Breached</span>
+                    <span class="kpi-value danger" id="kpi-breached">0</span>
+                </div>
+            </div>
+
+            <div class="header-section" style="margin-top: 2rem;">
+                <h2>Department Queues</h2>
+                <p>Select a department to view detailed cases</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card" data-team="Finance Team">
+                    <h3>Finance Team</h3>
+                    <p>Billing & Payments</p>
+                    <div class="team-card-footer">
+                        <span class="case-count" id="count-Finance Team">0 cases</span>
+                        <span class="btn-text">View Queue &rarr;</span>
+                    </div>
+                </div>
+                <div class="team-card" data-team="IT Support">
+                    <h3>IT Support</h3>
+                    <p>Technical Issues</p>
+                    <div class="team-card-footer">
+                        <span class="case-count" id="count-IT Support">0 cases</span>
+                        <span class="btn-text">View Queue &rarr;</span>
+                    </div>
+                </div>
+                <div class="team-card" data-team="Logistics Team">
+                    <h3>Logistics Team</h3>
+                    <p>Delivery & Shipping</p>
+                    <div class="team-card-footer">
+                        <span class="case-count" id="count-Logistics Team">0 cases</span>
+                        <span class="btn-text">View Queue &rarr;</span>
+                    </div>
+                </div>
+                <div class="team-card" data-team="Customer Service">
+                    <h3>Customer Service</h3>
+                    <p>General Inquiries</p>
+                    <div class="team-card-footer">
+                        <span class="case-count" id="count-Customer Service">0 cases</span>
+                        <span class="btn-text">View Queue &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Master-Detail Team View -->
+        <section id="team-view" class="view-section">
+            <div class="header-section">
+                <div class="breadcrumb">
+                    <a href="#" id="back-to-dashboard">&larr; Back to Dashboard</a>
+                </div>
+                <h1 id="team-view-title">Team Queue</h1>
+            </div>
+
+            <div class="master-detail-container">
+                <!-- Master List Pane -->
+                <div class="master-pane">
+                    <div class="pane-header">
+                        <h3>Open Cases</h3>
+                    </div>
+                    <div class="issue-list" id="issue-list">
+                        <!-- List items injected here -->
+                        <div class="loading-state">Loading cases...</div>
+                    </div>
+                </div>
+
+                <!-- Detail View Pane -->
+                <div class="detail-pane">
+                    <div id="no-selection" class="empty-state">
+                        <p>Select a case from the left to view details</p>
+                    </div>
+                    
+                    <div id="issue-details" class="details-content hidden">
+                        <div class="detail-header">
+                            <h2 id="detail-customer">Customer Name</h2>
+                            <div class="badges">
+                                <span id="detail-priority" class="badge">Priority</span>
+                                <span id="detail-category" class="badge bg-gray">Category</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-metadata">
+                            <div class="meta-item">
+                                <span class="meta-label">Case ID</span>
+                                <span class="meta-value" id="detail-id">UUID</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Created At</span>
+                                <span class="meta-value" id="detail-created">Date</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">SLA Deadline</span>
+                                <span class="meta-value" id="detail-sla">Date</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Status</span>
+                                <span class="meta-value" id="detail-status">Status</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-body">
+                            <h3>Complaint Description</h3>
+                            <div class="text-box" id="detail-text">
+                                Complaint text goes here.
+                            </div>
+                        </div>
+                        
+                        <div class="detail-actions">
+                            <button class="btn btn-primary">Acknowledge</button>
+                            <button class="btn btn-secondary">Resolve Case</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
